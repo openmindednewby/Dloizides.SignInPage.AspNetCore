@@ -23,6 +23,8 @@ internal static class SchemaValidator
         CheckValue(schema, value, path, sink);
         if (value.ValueKind == JsonValueKind.Object)
             CheckObject(root, schema, value, path, sink);
+        if (value.ValueKind == JsonValueKind.Array)
+            CheckArray(root, schema, value, path, sink);
         if (schema.TryGetProperty("allOf", out var parts))
         {
             foreach (var part in parts.EnumerateArray())
@@ -54,6 +56,7 @@ internal static class SchemaValidator
     private static bool Matches(string type, JsonElement value) => type switch
     {
         "object" => value.ValueKind == JsonValueKind.Object,
+        "array" => value.ValueKind == JsonValueKind.Array,
         "integer" => value.ValueKind == JsonValueKind.Number && Math.Floor(value.GetDouble()) == value.GetDouble(),
         "number" => value.ValueKind == JsonValueKind.Number,
         "string" => value.ValueKind == JsonValueKind.String,
@@ -119,6 +122,17 @@ internal static class SchemaValidator
             else if (schema.TryGetProperty("additionalProperties", out var additional) && additional.ValueKind == JsonValueKind.False)
                 sink.Add(new SignInConfigError(Child(path, member.Name), "additionalProperties", "is not an allowed key"));
         }
+    }
+
+    private static void CheckArray(JsonElement root, JsonElement schema, JsonElement value, string path, List<SignInConfigError> sink)
+    {
+        if (NumberOf(schema, "maxItems") is { } max && value.GetArrayLength() > max)
+            sink.Add(new SignInConfigError(path, "maxItems", Text($"must have at most {max} items")));
+        if (!schema.TryGetProperty("items", out var items))
+            return;
+        var index = 0;
+        foreach (var item in value.EnumerateArray())
+            Visit(root, items, item, Child(path, (index++).ToString(CultureInfo.InvariantCulture)), sink);
     }
 
     private static bool JsonEquals(JsonElement left, JsonElement right) => (left.ValueKind, right.ValueKind) switch

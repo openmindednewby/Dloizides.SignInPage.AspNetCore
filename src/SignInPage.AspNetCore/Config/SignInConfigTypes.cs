@@ -1,7 +1,10 @@
 namespace SignInPage.AspNetCore;
 
-/// <summary>Host limits checked at load; SessionMaxHours is the app's SESSION-1 maximum session length.</summary>
-public sealed record SignInConfigParseOptions(double? SessionMaxHours = null);
+/// <summary>Host limits and per-environment values; non-empty Links replace the file links, same checks.</summary>
+public sealed record SignInConfigParseOptions(double? SessionMaxHours = null)
+{
+    public IReadOnlyList<SignInLink> Links { get; init; } = [];
+}
 
 /// <summary>One config problem: a JSON Pointer to the field, the failed rule and a readable message.</summary>
 public sealed record SignInConfigError(string Path, string Keyword, string Message);

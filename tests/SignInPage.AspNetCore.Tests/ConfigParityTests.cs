@@ -38,12 +38,12 @@ public sealed class ConfigParityTests
     }
 
     [Fact]
-    public void Schema_WhenEmbedded_IsByteForByteSignInConfigSchema100()
+    public void Schema_WhenEmbedded_IsByteForByteSignInConfigSchema110()
     {
-        const string signInConfig100SchemaSha256 = "22ca8cbaa60bd2f05d081cc33b7211dc6b12ce2965e610cd3bfd5b303fa82345";
+        const string signInConfig110SchemaSha256 = "16c30410a6d0bdea904fa47d5facb914632279baff0919672992b9b3cf5e3ec7";
 
         var actual = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(SignInConfigSchema.Json)));
 
-        Assert.Equal(signInConfig100SchemaSha256, actual);
+        Assert.Equal(signInConfig110SchemaSha256, actual);
     }
 }

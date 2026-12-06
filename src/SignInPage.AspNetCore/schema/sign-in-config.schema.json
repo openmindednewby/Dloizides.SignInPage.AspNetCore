@@ -31,6 +31,9 @@
     },
     "copy": {
       "$ref": "#/$defs/copy"
+    },
+    "links": {
+      "$ref": "#/$defs/links"
     }
   },
   "allOf": [
@@ -749,6 +752,33 @@
         },
         "demoRowAriaLabel": {
           "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^(/|https://)[^\\s\"'<>]*$"
         }
       }
     }
