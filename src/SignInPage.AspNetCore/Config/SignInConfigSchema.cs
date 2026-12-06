@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace SignInPage.AspNetCore;
 
-/// <summary>The embedded JSON Schema, byte-identical to the @dloizides/sign-in-config 1.0.0 schema.</summary>
+/// <summary>The embedded JSON Schema, byte-identical to the @dloizides/sign-in-config 1.1.0 schema.</summary>
 public static class SignInConfigSchema
 {
     private static readonly Lazy<string> Text = new(ReadEmbedded);

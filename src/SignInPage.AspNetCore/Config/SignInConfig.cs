@@ -14,7 +14,12 @@ public sealed record SignInConfig
     public SignInMotion? Motion { get; init; }
 
     public required SignInCopy Copy { get; init; }
+
+    public IReadOnlyList<SignInLink> Links { get; init; } = [];
 }
+
+/// <summary>A plain link under the submit button: visible label and a root-relative or https URL.</summary>
+public sealed record SignInLink(string Label, string Url);
 
 /// <summary>The optional features of the page; a missing feature is off.</summary>
 public sealed record SignInFeatures

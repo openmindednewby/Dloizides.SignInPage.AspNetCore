@@ -14,6 +14,9 @@
     },
     {
       "file": "valid/motion-idle-loop.json"
+    },
+    {
+      "file": "valid/links.json"
     }
   ],
   "invalid": [
@@ -319,6 +322,33 @@
         {
           "path": "/theme/fontFamily",
           "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "file": "invalid/link-unsafe-url.json",
+      "errors": [
+        {
+          "path": "/links/0/url",
+          "keyword": "pattern"
+        }
+      ]
+    },
+    {
+      "file": "invalid/link-without-label.json",
+      "errors": [
+        {
+          "path": "/links/0/label",
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "file": "invalid/too-many-links.json",
+      "errors": [
+        {
+          "path": "/links",
+          "keyword": "maxItems"
         }
       ]
     }

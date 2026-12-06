@@ -39,7 +39,8 @@ public static class SignInPage
         var features = model.Config.Features;
         var forgot = features.ForgotPassword is { Enabled: true } ? PageLayout.Link("forgot", model.ForgotPasswordHref, model.Config.Copy.ForgotPasswordLink) : string.Empty;
         var signUp = features.SignUp is { Enabled: true, Href: { } href } ? PageLayout.Link("sign-up", href, model.Config.Copy.SignUpLink) : string.Empty;
-        return forgot.Length + signUp.Length == 0 ? string.Empty : $"""<div class="links">{forgot}{signUp}</div>""";
+        var configured = string.Concat(model.Config.Links.Select(link => PageLayout.Link("page-link", link.Url, link.Label)));
+        return forgot.Length + signUp.Length + configured.Length == 0 ? string.Empty : $"""<div class="links">{forgot}{signUp}{configured}</div>""";
     }
 
     private static string FooterMarkup(string? footer) =>

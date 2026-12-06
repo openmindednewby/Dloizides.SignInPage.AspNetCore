@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0
+- Embedded @dloizides/sign-in-config 1.1.0 schema: `links` (up to 6 `{ label, url }`, url root-relative or https) render under the submit button in `.links`.
+- `SignInConfigParseOptions.Links`: per-environment links from host configuration replace the file's links and pass the same schema checks, so a shipped sign-in.json carries no host URLs.
+
 ## 3.0.4
 - Sign-in: a username with no `kind` is checked as an email (it already rendered `type="email"`), so a bad address shows the format message on blur and submit, inline and server side.
 - Email format message is `copy.emailInvalidMessage`, else `{field} is not a valid email address`; it never reuses `requiredMessage`. The forgot-password email is always required, so empty and bad input get separate messages.

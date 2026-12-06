@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace SignInPage.AspNetCore;
 
@@ -21,6 +22,7 @@ public static class SignInConfigParser
             return Failed([new SignInConfigError(string.Empty, "json", error.Message)]);
         }
 
+        root = WithLinks(root, options?.Links ?? []);
         var schemaErrors = SchemaValidator.Validate(SignInConfigSchema.Root, root);
         if (schemaErrors.Count > 0)
             return Failed(schemaErrors);
@@ -38,6 +40,15 @@ public static class SignInConfigParser
     {
         var result = Parse(File.ReadAllText(path), options);
         return result.Config ?? throw new InvalidSignInConfigException(path, result.Errors);
+    }
+
+    private static JsonElement WithLinks(JsonElement root, IReadOnlyList<SignInLink> links)
+    {
+        if (links.Count == 0 || root.ValueKind != JsonValueKind.Object)
+            return root;
+        var node = JsonNode.Parse(root.GetRawText()) as JsonObject ?? [];
+        node["links"] = JsonSerializer.SerializeToNode(links, JsonOptions);
+        return JsonSerializer.SerializeToElement(node, JsonOptions);
     }
 
     private static SignInConfigResult Failed(IEnumerable<SignInConfigError> errors) =>
