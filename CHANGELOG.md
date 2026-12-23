@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.0
+- Second-factor pages: `MfaPages.Code` (six code boxes, recovery link, back link), `MfaPages.Setup` (Scan QR code / Enter key tabs, key in groups of four with Copy, first code) and `MfaPages.RecoveryCodes` (codes shown once, Copy, Download .txt, a tick that unlocks Continue). All text in `MfaCopy` with generic defaults; no brand.
+- `CodeInputMarkup.Render(CodeInputSpec)`: one box per digit (`inputmode="numeric"`, first box `autocomplete="one-time-code"`, each named `Digit N of L`) plus one hidden `code` field; `code-input.js` ports the ui-forms CodeInput rules (digits only, focus moves on, Backspace in an empty box goes back, paste and autofill fill every box, the full code submits once).
+- `mfa-page.js` wires tabs, copy, download and the saved tick; `sign-in.js` loads both.
+
 ## 3.1.0
 - Embedded @dloizides/sign-in-config 1.1.0 schema: `links` (up to 6 `{ label, url }`, url root-relative or https) render under the submit button in `.links`.
 - `SignInConfigParseOptions.Links`: per-environment links from host configuration replace the file's links and pass the same schema checks, so a shipped sign-in.json carries no host URLs.
