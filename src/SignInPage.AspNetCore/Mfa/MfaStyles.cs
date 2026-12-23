@@ -28,6 +28,8 @@ internal static class MfaStyles
         .codes li { white-space:nowrap; } .codes li small { color:var(--muted); font-size:.7rem; margin-right:6px; display:inline-block; width:16px; text-align:right; }
         .check { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:400; color:var(--ink); font-size:.85rem; margin:8px 0 0; }
         .check input { width:20px; height:20px; margin:0; flex:none; }
+        .recovery { margin-top:10px; } .recovery summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--brand-on-light); font-size:.85rem; }
+        .recovery button.ghost { min-height:44px; margin-top:8px; } #mfa-recovery-form { display:none; }
         button[disabled] { background:var(--line); color:var(--muted); cursor:not-allowed; }
         """;
 }

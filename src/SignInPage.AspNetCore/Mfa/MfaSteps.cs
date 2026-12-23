@@ -55,6 +55,10 @@ public sealed record MfaCopy
 
     public string RecoveryLink { get; init; } = "Use a recovery code";
 
+    public string RecoveryCodeLabel { get; init; } = "Recovery code";
+
+    public string RecoverySubmit { get; init; } = "Use recovery code";
+
     public string BackLink { get; init; } = "Back to sign in";
 
     public string AccountLead { get; init; } = "Signing in as";

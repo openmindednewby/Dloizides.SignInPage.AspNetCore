@@ -32,7 +32,7 @@ public sealed class MfaSlotsTests
 
         var page = MfaPages.Code(SignInPageSamples.Shell(), SignInPageSamples.Config(), step);
 
-        Assert.DoesNotContain("mfa-recovery-form", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("id=\"mfa-recovery-form\"", page, StringComparison.Ordinal);
         Assert.DoesNotContain("recoveryCode", page, StringComparison.Ordinal);
     }
 
