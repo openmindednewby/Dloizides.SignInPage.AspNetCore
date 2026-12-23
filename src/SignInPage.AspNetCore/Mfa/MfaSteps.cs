@@ -6,9 +6,15 @@ public sealed record MfaCodeStep(string Action, string BackHref)
 
     public string? RecoveryHref { get; init; }
 
+    public string? RecoveryAction { get; init; }
+
+    public string? RecoveryError { get; init; }
+
     public string? ReturnUrl { get; init; }
 
     public string? Error { get; init; }
+
+    public bool UseInlineScript { get; init; }
 }
 
 public sealed record MfaSetupStep(string Action, string QrImageSrc, string ManualKey, string CancelHref)
@@ -18,13 +24,19 @@ public sealed record MfaSetupStep(string Action, string QrImageSrc, string Manua
     public string? ReturnUrl { get; init; }
 
     public string? Error { get; init; }
+
+    public bool UseInlineScript { get; init; }
 }
 
 public sealed record MfaRecoveryCodesStep(string ContinueAction, IReadOnlyList<string> Codes)
 {
     public string? ReturnUrl { get; init; }
 
+    public string? Error { get; init; }
+
     public string DownloadFileName { get; init; } = "recovery-codes.txt";
+
+    public bool UseInlineScript { get; init; }
 }
 
 public sealed record MfaCopy
