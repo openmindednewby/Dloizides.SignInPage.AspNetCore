@@ -2,7 +2,7 @@ namespace SignInPage.AspNetCore;
 
 internal static class PageLayout
 {
-    public static string Document(SignInPageShell shell, SignInTheme theme, string body) => $$"""
+    public static string Document(SignInPageShell shell, SignInTheme theme, string body, string extraStyles = "") => $$"""
         <!DOCTYPE html>
         <html lang="en"><head><meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,6 +10,7 @@ internal static class PageLayout
         <title>{{Markup.Html(shell.Title)}}</title>
         <style>
         {{SignInStyles.Page(theme, shell.FontCssUrl)}}
+        {{extraStyles}}
         </style></head>
         <body>
         {{body}}
