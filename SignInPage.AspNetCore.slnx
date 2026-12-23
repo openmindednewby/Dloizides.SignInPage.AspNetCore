@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SignInPage.AspNetCore/SignInPage.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SignInPage.AspNetCore.Tests/SignInPage.AspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>
