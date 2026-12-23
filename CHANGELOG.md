@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0
+- `MfaCodeStep.RecoveryAction`: an inline recovery-code entry (`<details>` with one `recoveryCode` field) posts to its own form at that action, beside the code form; the code form still posts `code` once. `RecoveryError` opens it with an alert. `ReturnUrl` is posted by both forms. The action must be root-relative or https.
+- `MfaRecoveryCodesStep.Error`: an alert slot on the recovery-codes page; Continue posts to `ContinueAction` with `ReturnUrl`.
+- `UseInlineScript` on every MFA step: the page carries `code-digits.js`, `code-input.js` and `mfa-page.js` in one inline module and loads nothing from `/_content/`. A host with a CSP that blocks inline scripts keeps it off.
+- `MfaCopy.RecoveryCodeLabel` and `MfaCopy.RecoverySubmit`, generic defaults.
+
 ## 3.2.0
 - Second-factor pages: `MfaPages.Code` (six code boxes, recovery link, back link), `MfaPages.Setup` (Scan QR code / Enter key tabs, key in groups of four with Copy, first code) and `MfaPages.RecoveryCodes` (codes shown once, Copy, Download .txt, a tick that unlocks Continue). All text in `MfaCopy` with generic defaults; no brand.
 - `CodeInputMarkup.Render(CodeInputSpec)`: one box per digit (`inputmode="numeric"`, first box `autocomplete="one-time-code"`, each named `Digit N of L`) plus one hidden `code` field; `code-input.js` ports the ui-forms CodeInput rules (digits only, focus moves on, Backspace in an empty box goes back, paste and autofill fill every box, the full code submits once).

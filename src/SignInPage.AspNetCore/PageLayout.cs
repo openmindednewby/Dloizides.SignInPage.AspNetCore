@@ -2,7 +2,7 @@ namespace SignInPage.AspNetCore;
 
 internal static class PageLayout
 {
-    public static string Document(SignInPageShell shell, SignInTheme theme, string body, string extraStyles = "") => $$"""
+    public static string Document(SignInPageShell shell, SignInTheme theme, string body, string extraStyles = "", string? inlineScript = null) => $$"""
         <!DOCTYPE html>
         <html lang="en"><head><meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,7 @@ internal static class PageLayout
         </style></head>
         <body>
         {{body}}
-          <script type="module" src="{{SignInPageAssets.EntryScript}}"></script>
+          {{Script(inlineScript)}}
         </body></html>
         """;
 
@@ -30,6 +30,11 @@ internal static class PageLayout
 
     public static string Link(string cssClass, string href, string? text) =>
         text is null ? string.Empty : $"""<a class="{cssClass}" href="{Markup.Html(CssValue.Link(nameof(href), href))}">{Markup.Html(text)}</a>""";
+
+    private static string Script(string? inlineScript) =>
+        inlineScript is null
+            ? $"""<script type="module" src="{SignInPageAssets.EntryScript}"></script>"""
+            : $"""<script type="module">{inlineScript}</script>""";
 
     private static string Brand(SignInBrand? brand)
     {

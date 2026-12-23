@@ -13,7 +13,7 @@ public static partial class MfaPages
         ArgumentNullException.ThrowIfNull(step);
         var text = copy ?? new MfaCopy();
         var code = CodeInputMarkup.Render(new CodeInputSpec(text.CodeLabel, text.DigitLabel) { Invalid = step.Error is not null, Autofocus = true });
-        var recovery = step.RecoveryHref is null ? string.Empty : PageLayout.Link("recovery", step.RecoveryHref, text.RecoveryLink);
+        var recovery = step.RecoveryHref is null || step.RecoveryAction is not null ? string.Empty : PageLayout.Link("recovery", step.RecoveryHref, text.RecoveryLink);
         return Card(shell, config, text.CodeTitle, $"""
             <form class="card" method="post" action="{Markup.Html(CssValue.Link(nameof(step.Action), step.Action))}" novalidate>
             <!--header-->
@@ -24,10 +24,12 @@ public static partial class MfaPages
             <p class="hint">{Markup.Html(text.CodeHint)}</p>
             {ReturnUrl(step.ReturnUrl)}
             <button type="submit">{Markup.Html(text.VerifySubmit)}</button>
+            {RecoveryEntryMarkup.Entry(step, text)}
             <div class="links">{recovery}{PageLayout.Link("back", step.BackHref, text.BackLink)}</div>
             {Footer(config)}
             </form>
-            """);
+            {RecoveryEntryMarkup.Form(step)}
+            """, step.UseInlineScript);
     }
 
     /// <summary>Renders the set-up step: Scan QR code or Enter key tabs, then the first code.</summary>
@@ -65,7 +67,7 @@ public static partial class MfaPages
             <div class="links">{PageLayout.Link("cancel", step.CancelHref, text.CancelLink)}</div>
             {Footer(config)}
             </form>
-            """);
+            """, step.UseInlineScript);
     }
 
     /// <summary>Renders the recovery codes shown once, with copy, download and a tick that unlocks Continue.</summary>
@@ -81,6 +83,7 @@ public static partial class MfaPages
         return Card(shell, config, text.RecoveryTitle, $"""
             <form class="card" method="post" action="{Markup.Html(CssValue.Link(nameof(step.ContinueAction), step.ContinueAction))}" novalidate>
             <!--header-->
+            {PageLayout.Error(step.Error)}
             <p class="callout"><b>{Markup.Html(text.RecoveryOnceLead)}</b> {Markup.Html(text.RecoveryOnce)}</p>
             <ol class="codes mono" aria-label="{Markup.Html(text.RecoveryListLabel)}">{items}</ol>
             <div class="row2">
@@ -92,16 +95,16 @@ public static partial class MfaPages
             <button type="submit" id="mfa-continue">{Markup.Html(text.ContinueSubmit)}</button>
             {Footer(config)}
             </form>
-            """);
+            """, step.UseInlineScript);
     }
 
-    private static string Card(SignInPageShell shell, SignInConfig config, string title, string body)
+    private static string Card(SignInPageShell shell, SignInConfig config, string title, string body, bool useInlineScript)
     {
         ArgumentNullException.ThrowIfNull(shell);
         ArgumentNullException.ThrowIfNull(config);
         var header = $"""{PageLayout.Header(shell, config.Motion)}<h1 class="title">{Markup.Html(title)}</h1>""";
         var titled = shell with { Title = string.IsNullOrWhiteSpace(shell.Brand?.Name) ? title : $"{title} · {shell.Brand.Name}" };
-        return PageLayout.Document(titled, config.Theme, body.Replace("<!--header-->", header, StringComparison.Ordinal), MfaStyles.Css);
+        return PageLayout.Document(titled, config.Theme, body.Replace("<!--header-->", header, StringComparison.Ordinal), MfaStyles.Css, useInlineScript ? MfaInlineScript.Source : null);
     }
 
     private static string Who(MfaCopy text, string? account) =>
