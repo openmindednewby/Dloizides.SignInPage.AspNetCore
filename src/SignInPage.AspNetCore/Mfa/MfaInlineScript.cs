@@ -6,7 +6,7 @@ internal static partial class MfaInlineScript
 {
     private const string ResourcePrefix = "SignInPage.AspNetCore.login.";
 
-    private static readonly string[] Sources = ["code-digits.js", "code-input.js", "mfa-page.js"];
+    private static readonly string[] Sources = ["code-digits.js", "code-input.js", "mfa-page.js", "submit-busy.js"];
 
     private static readonly Lazy<string> Bundle = new(Build);
 
@@ -19,6 +19,7 @@ internal static partial class MfaInlineScript
 
             document.querySelectorAll('[data-code-input]').forEach((group) => wireCodeInput(group));
             wireMfaPage(document, window);
+            document.querySelectorAll('form.card').forEach((card) => wireSubmitBusy(card, window));
             """;
         return body.Contains("</script", StringComparison.OrdinalIgnoreCase)
             ? throw new InvalidOperationException("An inline MFA script source contains a closing script tag.")
