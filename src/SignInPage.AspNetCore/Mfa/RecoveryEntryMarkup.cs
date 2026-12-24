@@ -19,8 +19,8 @@ internal static class RecoveryEntryMarkup
         return $"""
             <details class="recovery"{open}><summary>{Markup.Html(text.RecoveryLink)}</summary>
             {PageLayout.Error(step.RecoveryError)}
-            <label for="mfa-recovery-code">{Markup.Html(text.RecoveryCodeLabel)}</label>
-            <input type="text" id="mfa-recovery-code" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false"{invalid} name="{FieldName}" form="{FormId}" />
+            <label id="mfa-recovery-code-label" for="mfa-recovery-code">{Markup.Html(text.RecoveryCodeLabel)}</label>
+            <input type="text" id="mfa-recovery-code" aria-labelledby="mfa-recovery-code-label" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false"{invalid} name="{FieldName}" form="{FormId}" />
             {returnUrl}
             <button type="submit" class="ghost" form="{FormId}">{Markup.Html(text.RecoverySubmit)}</button>
             </details>
