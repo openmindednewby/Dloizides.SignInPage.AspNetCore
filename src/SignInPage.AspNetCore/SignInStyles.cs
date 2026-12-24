@@ -32,6 +32,11 @@ internal static class SignInStyles
         button { width:100%; margin-top:18px; padding:13px; min-height:44px; border:0; border-radius:var(--radius-input);
           background:var(--brand); color:var(--brand-ink); font:inherit; font-weight:600; cursor:pointer; }
         button:hover { background:var(--brand-hover); }
+        button[aria-busy="true"] { position:relative; color:transparent; pointer-events:none; cursor:progress; }
+        button[aria-busy="true"]::after { content:""; position:absolute; inset:0; margin:auto; width:18px; height:18px; border-radius:50%;
+          border:2px solid var(--brand-ink); border-right-color:transparent; animation:sign-in-busy .7s linear infinite; }
+        @keyframes sign-in-busy { to { transform:rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::after { animation-duration:2.4s; } }
         .links { display:flex; justify-content:space-between; gap:12px; margin-top:8px; font-size:.8rem; }
         .links a { color:var(--brand-on-light); min-height:44px; min-width:44px; display:inline-flex; align-items:center; }
         .login-logo { display:flex; justify-content:center; margin-bottom:14px; }

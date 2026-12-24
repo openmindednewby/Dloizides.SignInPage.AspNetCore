@@ -11,7 +11,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="schema/sign-in-config.schema.json" LogicalName="SignInPage.AspNetCore.sign-in-config.schema.json" />
-    <EmbeddedResource Include="wwwroot/login/code-digits.js;wwwroot/login/code-input.js;wwwroot/login/mfa-page.js" LogicalName="SignInPage.AspNetCore.login.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="wwwroot/login/code-digits.js;wwwroot/login/code-input.js;wwwroot/login/mfa-page.js;wwwroot/login/submit-busy.js" LogicalName="SignInPage.AspNetCore.login.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -2,9 +2,13 @@ import { wireDemoRows } from './demo-rows.js';
 import { wireFieldValidation } from './field-validation.js';
 import { wireCodeInput } from './code-input.js';
 import { wireMfaPage } from './mfa-page.js';
+import { wireSubmitBusy } from './submit-busy.js';
 
 const form = document.querySelector('form.card');
-if (form !== null) wireFieldValidation(form, document);
+if (form !== null) {
+  wireFieldValidation(form, document);
+  wireSubmitBusy(form, window);
+}
 
 wireDemoRows(document);
 document.querySelectorAll('[data-code-input]').forEach((group) => wireCodeInput(group));
