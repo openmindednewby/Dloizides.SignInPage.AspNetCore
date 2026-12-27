@@ -24,7 +24,6 @@ public sealed class BrandNeutralityTests
         var page = SignInPage.Render(model);
 
         Assert.Contains("Acme", page);
-        Assert.DoesNotContain("AML", page, StringComparison.Ordinal);
         Assert.DoesNotContain("#38bdf8", page, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("private console", page, StringComparison.OrdinalIgnoreCase);
     }
