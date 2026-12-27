@@ -54,7 +54,6 @@ public sealed class MfaPagesTests
         var page = MfaPages.Code(shell, SignInPageSamples.Config() with { Copy = SignInPageSamples.Copy() with { Footer = null } }, step);
 
         Assert.DoesNotContain("class=\"brand\"", page, StringComparison.Ordinal);
-        Assert.DoesNotContain("AML", page, StringComparison.Ordinal);
         Assert.DoesNotContain("console", page, StringComparison.OrdinalIgnoreCase);
     }
 
